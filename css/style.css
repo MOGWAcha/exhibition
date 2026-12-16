@@ -586,3 +586,27 @@ table.data td { border-bottom: 1px dashed #c9c5b0; }
 .bigqr .url { color: var(--ink); }
 .gate-field input, .gate-field select { border: 0 !important; border-radius: 0; box-shadow: none; outline: 0 !important; }
 a.btn { color: var(--ink); }
+
+/* ---- 작은 화면: '투표' 버튼이 두 줄로 깨지지 않게 ---- */
+.pg { white-space: nowrap; }
+@media (max-width: 400px) {
+  .pager { gap: 4px; padding: 8px 10px; }
+  .pg { min-width: 0; padding: 0 4px; font-size: .95rem; }
+  .pg.arrow { flex-basis: 34px; }
+  .crit-q { font-size: 1.02rem; }
+}
+
+/* ---- 확대 화면에서 채점표: 더 높게 + 위쪽을 압축해서 점수 칸이 넉넉히 보이게 ---- */
+body.zooming .sheet.open .sheet-body { height: min(70dvh, 640px); }
+body.zooming .sheet-handle { min-height: 50px; }
+body.zooming .sheet-who { display: none; }
+body.zooming .pager { padding-top: 8px; padding-bottom: 6px; }
+body.zooming .pg { height: 36px; box-shadow: none; }
+body.zooming .crit-wrap { padding-bottom: 6px; }
+body.zooming .crit { padding: 8px 12px; gap: 10px; box-shadow: var(--hard-sm); border-radius: 12px; }
+body.zooming .crit-badge { width: 36px; height: 36px; font-size: 1rem; border-radius: 10px; border-width: 2px; }
+body.zooming .crit-no { display: none; }
+body.zooming .crit-q { font-size: .92rem; line-height: 1.35; }
+body.zooming .score-table thead th small { display: none; }
+body.zooming .score-table thead th { padding: 4px 0; }
+body.zooming .sheet-foot { padding-top: 6px; padding-bottom: 6px; }
