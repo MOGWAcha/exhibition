@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d9de7a">
+  <title>탐구 결과물 전시회</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/student.js"></script>
+</head>
+<body class="student">
+  <div id="demoBanner" class="demo-banner" hidden>데모 모드 · Firebase 연결 전 미리보기예요. 입력한 내용은 저장되지 않아요.</div>
+
+  <!-- 입장 화면: 학번과 본인 작품을 여기서 한 번만 받아요 -->
+  <section id="gate" class="gate" hidden aria-label="전시회 입장">
+    <form id="gateForm" class="gate-inner" novalidate>
+      <p class="gate-class" id="gateClass"></p>
+      <h1 class="gate-title" id="gateTitle"></h1>
+      <p class="gate-welcome">전시회에 온 것을 환영합니다.</p>
+
+      <label class="gate-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <input id="gateId" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off"
+               placeholder="학번 입력 (예: 10140)" aria-label="학번 (숫자 5자리)">
+      </label>
+
+      <label class="gate-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>
+        <select id="gateOwn" aria-label="본인 작품 선택"></select>
+      </label>
+
+      <p class="gate-error" id="gateError" role="alert"></p>
+      <button class="gate-btn" type="submit">입장</button>
+      <p class="gate-note">학번과 본인 작품은 채점표 · 코멘트에 자동으로 쓰여요.<br>친구들에게는 학번이 보이지 않아요.</p>
+    </form>
+  </section>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow" id="exClass">&nbsp;</p>
+      <h1 id="exTitle">불러오는 중…</h1>
+      <p class="hero-who" id="heroWho" hidden></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="message" class="message" hidden></section>
+
+    <section id="content" hidden>
+      <div class="section-head">
+        <h2>작품 감상</h2>
+        <p>작품을 누르면 크게 볼 수 있어요. 사진을 두 번 톡톡 누르거나 두 손가락으로 벌리면 확대돼요.</p>
+      </div>
+      <div id="gallery" class="gallery"></div>
+
+      <section class="guestbook">
+        <div class="section-head">
+          <h2>우리들의 한 마디</h2>
+          <p>작품을 보고 느낀 마음을 쪽지로 남겨주세요. 비속어나 비방은 임의로 삭제될 수 있습니다.</p>
+        </div>
+        <form id="gbForm" class="note-form">
+          <textarea id="gbText" maxlength="300" rows="3" placeholder="전시를 본 소감을 자유롭게 남겨주세요 (친구들에게는 익명으로 보여요)"></textarea>
+          <div class="form-row">
+            <span class="small muted grow">친구들에게는 익명으로 보여요</span>
+            <button class="btn primary" type="submit">쪽지 남기기</button>
+          </div>
+        </form>
+        <div id="gbList" class="notes"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="workModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="작품 보기">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card"></div>
+  </div>
+
+  <aside id="sheet" class="sheet" hidden aria-label="채점표"></aside>
+</body>
+</html>
