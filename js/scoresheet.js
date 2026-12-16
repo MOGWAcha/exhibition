@@ -85,7 +85,7 @@ export function createScoresheet({ el, exId, getEntry, submit, onOpenWork, onDon
       'aria-current': p === draft.page ? 'page' : null,
       title: p === VOTE_PAGE ? '1~3등 투표' : CRITERIA[p].short,
       onclick: () => goto(p),
-    }, p === VOTE_PAGE ? '투표' : String(p + 1));
+    }, p === VOTE_PAGE ? '투표' : `Q${p + 1}`); // 쪽 버튼 글자: Q1~Q5, 마지막은 '투표'
     pager.replaceChildren(
       h('button', { type: 'button', class: 'pg arrow', 'aria-label': '이전 쪽', disabled: draft.page === 0, onclick: () => goto(draft.page - 1) }, '◀'),
       ...Array.from({ length: VOTE_PAGE + 1 }, (_, p) => btn(p)),
